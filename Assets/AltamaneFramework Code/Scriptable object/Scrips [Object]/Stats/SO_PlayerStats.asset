@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f849b8ec4383c734f991b4ed4f850539, type: 3}
+  m_Name: SO_PlayerStats
+  m_EditorClassIdentifier: Assembly-CSharp::SO_PlayerStats
+  PlayerData:
+    Class: 0
+    HealingPoint: 0
+    Physical_Flat: 0
+    Physical_Porcentual: 0
+    Fire_Resistance: 0
+    cold_Resistance: 0
+    Ligthning_Resistance: 0
+    Physical_Damage: 0
+    Physical_DamagePenetration: 0
+    Physical_FlatReduction: 0
+    Fire_Damage: 0
+    Fire_DamagePenetration: 0
+    Fire_FlatReduction: 0
+    Cold_Damage: 0
+    Cold_DamagePenetration: 0
+    Cold_FlatReduction: 0
+    Ligthning_Damage: 0
+    Ligthning_DamagePenetration: 0
+    Ligthning_FlatReduction: 0
+    Critical_Rate: 0
+    Critical_Damage: 0
+    Critical_Resitance: 0
+    critical_Damage_Resistance: 0
