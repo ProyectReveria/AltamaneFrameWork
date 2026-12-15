@@ -16,3 +16,8 @@
 /// 
 /// 
 /// hacer una zona tipo costas muertas de poe para la demostracion
+/// 
+/// Revisar el usar Arrays para alojar los efectos de estado mas complejos (como electrocutado, quemar u otros son mas rapidos y efectvos)
+/// crear objetos para las habilidades
+/// 
+/// hacer las formulas de curacion, daño y criticos
