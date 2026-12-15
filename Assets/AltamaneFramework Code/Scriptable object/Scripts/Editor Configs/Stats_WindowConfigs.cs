@@ -42,7 +42,7 @@ public class Stats_WindowConfigs : EditorWindow
 
         EditorGUILayout.LabelField("Altamane Framework - Stats Editor for the game", Altamane_UI.AltamaneBox_Help);
 
-        SerializedProperty playerData = SerializedPlayerStats.FindProperty("Class_1_Warrior");
+        SerializedProperty playerData = SerializedPlayerStats.FindProperty("_TestBrand_");
 
         // --stats label -- 
         float previousLabelWith = EditorGUIUtility.labelWidth;

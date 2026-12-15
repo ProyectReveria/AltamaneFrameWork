@@ -1,10 +1,11 @@
 using UnityEngine;
 
 using AltamaneFramework.RMC_Structures.Stats;
+using AltamaneFramework.RMC_Mathematics.EfectManager;
+
 using System;
-using NUnit.Framework;
 using System.Collections;
-using Unity.VisualScripting;
+
 
 namespace AltamaneFramework.RMC_Mathematics.rpg
 {
@@ -17,7 +18,7 @@ namespace AltamaneFramework.RMC_Mathematics.rpg
         /// <param name="damage"> damage to aproximate</param>
         /// <param name="Config"></param>
         /// <returns></returns>
-        public float _AproximationonFlatNumbers_(float damage, Stats_Config Config)
+        public static float  _AproximationonFlatNumbers_(float damage, Stats_Config Config)
         {
             float Final_Damage = damage; 
             if (Config._IsDataFlat == false)
@@ -35,8 +36,8 @@ namespace AltamaneFramework.RMC_Mathematics.rpg
             return Final_Damage;
         }
 
-
-        public float _PenetrationSimplification (float _Penetration)
+        //poner el xml
+        public static float  _PenetrationSimplification (float _Penetration)
         {
             float mult = 0; 
             _Penetration -= 1; //Take in count "1" has 100% defence Penetration
@@ -48,8 +49,8 @@ namespace AltamaneFramework.RMC_Mathematics.rpg
 
             return mult + _Penetration;
         }
-
-        public IEnumerator TimeBeetwenDOTS(float timebetweendots, float damage_reduceperStack, float Dot_Stack, Stats_Config config, Player_Manager player_Manager, Func<float> DOT_Damage)
+        //poner el xml
+        public static IEnumerator TimeBeetwenDOTS(float timebetweendots, float damage_reduceperStack, float Dot_Stack, Stats_Config config, Player_Manager player_Manager, Func<float> DOT_Damage)
         {
             float Local_Damage = DOT_Damage();
             if (config._Dot_CanStack)
@@ -257,15 +258,15 @@ namespace AltamaneFramework.RMC_Mathematics.rpg
         /// <param name="iframes"></param>
         /// <param name="isInstant"></param>
         /// <param name="Runner"></param>
-        public void Apply_DotsAndStackDots(float DotProbability, float timebetweendots, float damage_reduceperStack,  float _Damage,float _FlatReduction, float _PorcentualReduction, float _Defence, bool iframes, bool isInstant, Player_Manager player_Manager, MonoBehaviour Runner,Stats_Config config)
+        public void Apply_DotsAndStackDots(Dot_Information DotInfo, Player_Manager player_Manager, MonoBehaviour Runner,Stats_Config config)
         {
 
-            float Dot_stack = _OnlyNumberOfDot_(DotProbability, config);
-            DOT_DamgeAplicationPerTick(isInstant,damage_reduceperStack,timebetweendots,Dot_stack,() => DOT_Damage(_Damage,_FlatReduction,_PorcentualReduction,_Defence , config ), player_Manager,config, Runner);
+            float Dot_stack = _OnlyNumberOfDot_(DotInfo.DotProbability, config);
+            DOT_DamgeAplicationPerTick(DotInfo._is_instant,DotInfo.damage_reduceperStack,DotInfo.timebetweendots,Dot_stack,() => DOT_Damage(DotInfo._Damage,DotInfo._FlatReduction,DotInfo._Penetration,DotInfo._Defence , config ), player_Manager,config, Runner);
 
         }
 
-        public float _OnlyNumberOfDot_(float DotProbability, Stats_Config config)
+        public static float _OnlyNumberOfDot_(float DotProbability, Stats_Config config)
         {
             float Dot_Stack = 0;
             float BaseProbe = 0.1f;
@@ -301,7 +302,7 @@ namespace AltamaneFramework.RMC_Mathematics.rpg
     /// <param name="player_Manager"></param>
     /// <param name="config"></param>
     /// <param name="runner">The script runing this</param>
-        public void DOT_DamgeAplicationPerTick (bool instant, float damage_reduceperStack, float timebetweendots , float Dot_Stack, Func<float> DOT_Damage, Player_Manager player_Manager, Stats_Config config, MonoBehaviour runner)
+        public static void DOT_DamgeAplicationPerTick (bool instant, float damage_reduceperStack, float timebetweendots , float Dot_Stack, Func<float> DOT_Damage, Player_Manager player_Manager, Stats_Config config, MonoBehaviour runner)
         {
             if (instant == true)
             {
@@ -335,7 +336,7 @@ namespace AltamaneFramework.RMC_Mathematics.rpg
         /// <param name="iframes">iframes bool value</param>
         /// <param name="Config"></param>
         /// <returns></returns>
-        public float DOT_Damage(float _Damage, float _FlatReduction, float _Penetration, float _Defence, Stats_Config Config)
+        public static float DOT_Damage(float _Damage, float _FlatReduction, float _Penetration, float _Defence, Stats_Config Config)
         {
 
             float _Dotdamage = _Damage;
@@ -370,6 +371,44 @@ namespace AltamaneFramework.RMC_Mathematics.rpg
                 _Dotdamage = 1;
             }
             return _Dotdamage;
+        }
+        //poner el XML
+        public float Aligthment_damageAugmentation (float AligthmentDamage, float AligthmentMultiplication_ValueStatus_OnPlayer, Stats_Config config)
+        {
+            if (config._DOT_CanApply == false)
+            {
+                throw new Exception ("DOt can't be apply");
+            }
+            int Aligthment_Multiplicator = 0;
+            float finaldamage = 0; 
+            while (AligthmentMultiplication_ValueStatus_OnPlayer > 1)
+            {
+                Aligthment_Multiplicator += 1;
+                AligthmentMultiplication_ValueStatus_OnPlayer -= 1; 
+            }
+
+
+            if (Aligthment_Multiplicator != 0 && AligthmentMultiplication_ValueStatus_OnPlayer != 0)
+            {
+                finaldamage = (AligthmentDamage * (AligthmentMultiplication_ValueStatus_OnPlayer + 1)) + (AligthmentDamage * Aligthment_Multiplicator);
+            } 
+            else if (Aligthment_Multiplicator != 0 && AligthmentMultiplication_ValueStatus_OnPlayer == 0)
+            {
+                finaldamage = AligthmentDamage + (AligthmentDamage * Aligthment_Multiplicator);
+            } 
+            else if (Aligthment_Multiplicator == 0 && AligthmentMultiplication_ValueStatus_OnPlayer != 0){
+                finaldamage = AligthmentDamage + (AligthmentDamage * AligthmentMultiplication_ValueStatus_OnPlayer);
+            } 
+
+            else
+            {
+                finaldamage = AligthmentDamage; 
+            }
+
+
+
+            return _AproximationonFlatNumbers_(finaldamage, config); 
+            
         }
     }
 }

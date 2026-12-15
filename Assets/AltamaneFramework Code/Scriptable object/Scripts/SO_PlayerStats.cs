@@ -11,5 +11,5 @@ using UnityEngine;
 public class SO_PlayerStats : ScriptableObject
 {
     [Header ("PlayerStats")]
-    public RMC_DataDrive_Stats.EntityStats Class_1_Warrior;
+    public RMC_DataDrive_Stats.EntityStats _TestBrand_;
 }

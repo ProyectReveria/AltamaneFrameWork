@@ -5,6 +5,25 @@ namespace AltamaneFramework.RMC_Structures.Stats
     [System.Serializable]
     public class RMC_DataDrive_Stats
     {
+        //Status Struck
+        public struct PlayerStatus_OnData
+        {
+                    //hp
+            public float HP_Status; 
+            // mana
+            public float manaStatus; 
+            //dodge rait on falt -> Porcentual
+            public float dodge_Status; 
+            public float _Porcentual_Dodge_Status; 
+            // int
+            public int Status_inteligence ; 
+            // dex
+            public int Status_Dextry ; 
+            // str
+            public int Status_Strengte ; 
+            // hope
+            public int Status_Hope ;
+        }
         //crear una clase para los aditivos
         public enum EntityClass
         {
@@ -23,10 +42,17 @@ namespace AltamaneFramework.RMC_Structures.Stats
             #region class
             public EntityClass Class; 
 
+            public int inteligence; 
+            public int Dextry;
+            public int Strengte;
+            public int Hope;
+
             #endregion
             #region  Defence Stats
             //---Defence Stats--- 
-            public float HealingPoint; // HP
+            public float HitPoints; // HP
+            public float dodgeRait; 
+            public float PorcentualDodgeRait;
             public float Mana; 
             public float Physical_Flat; 
             public float Physical_Porcentual; 
@@ -83,6 +109,11 @@ namespace AltamaneFramework.RMC_Structures.Stats
             public float Critical_Resitance; 
             public float critical_Damage_Resistance;
             #endregion
+
+            #region  ofensive variables
+
+            public float Aquaracy; 
+            #endregion 
                 
         }
     }

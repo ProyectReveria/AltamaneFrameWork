@@ -21,3 +21,5 @@
 /// crear objetos para las habilidades
 /// 
 /// hacer las formulas de curacion, daño y criticos
+/// 
+/// hacer la GUI de stats acepte N cantidad de clases e incluso cree nuevas desde hay.

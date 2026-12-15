@@ -12,9 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f849b8ec4383c734f991b4ed4f850539, type: 3}
   m_Name: SO_PlayerStats
   m_EditorClassIdentifier: Assembly-CSharp::SO_PlayerStats
-  PlayerData:
+  _TestBrand_:
     Class: 0
-    HealingPoint: 0
+    inteligence: 0
+    Dextry: 0
+    Strengte: 0
+    Hope: 0
+    HitPoints: 0
+    dodgeRait: 0
+    PorcentualDodgeRait: 0
+    Mana: 0
     Physical_Flat: 0
     Physical_Porcentual: 0
     Fire_Resistance: 0
@@ -32,7 +39,11 @@ MonoBehaviour:
     Ligthning_Damage: 0
     Ligthning_DamagePenetration: 0
     Ligthning_FlatReduction: 0
+    UnickFireResistance: 0
+    UnickColdResistance: 0
+    UnickLigthningResistance: 0
     Critical_Rate: 0
     Critical_Damage: 0
     Critical_Resitance: 0
     critical_Damage_Resistance: 0
+    Aquaracy: 0
